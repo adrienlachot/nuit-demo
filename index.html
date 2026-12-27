@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuit · page de démonstration</title>
+<meta name="description" content="Page de démonstration d'une boutique : aucun produit n'est vendu sur cette page.">
+<style>
+:root{--bg:#000;--surface:#111115;--text:#f5f5f7;--muted:#8e8e93;--accent:#7aa2ff;--line:#2a2a30;
+--font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{text-wrap:balance;margin:0;letter-spacing:-.02em}
+p{margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.demo{background:#1d1d24;color:#ffd479;text-align:center;font-size:13px;padding:8px 16px;border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:52px}
+.brand{font-weight:700;font-size:18px;color:var(--text);text-decoration:none}
+.nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;font-size:13px}
+.nav ul a{color:var(--text);text-decoration:none;opacity:.8}
+@media (max-width:640px){.nav ul{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;background:var(--accent);color:#000;font:inherit;font-weight:600;font-size:17px;padding:13px 26px;cursor:pointer;text-decoration:none}
+.btn:disabled{background:var(--line);color:var(--muted);cursor:not-allowed}
+.btn.ghost{background:none;color:var(--accent)}
+.hero{text-align:center;padding:80px 0 40px}
+.hero h1{font-size:clamp(44px,8vw,80px);font-weight:600;line-height:1.05}
+.hero .lead{color:var(--muted);font-size:clamp(18px,2.4vw,24px);max-width:600px;margin:16px auto 28px}
+.hero-art{margin:44px auto 0;max-width:420px;animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hero-art svg{width:100%;height:auto;display:block}
+@supports (animation-timeline:view()){.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}
+@keyframes rise{from{opacity:0;transform:translateY(70px) scale(.97)}to{opacity:1;transform:none}}
+.story{position:relative;height:300vh;margin-top:40px}
+.story-stick{position:sticky;top:52px;height:calc(100vh - 52px);min-height:460px;overflow:hidden;display:flex;align-items:center}
+.story-stage{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;width:100%}
+.panel-wrap{position:relative;min-height:300px}
+.panel{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.panel:first-child{position:relative;opacity:1;transform:none}
+.panel.on{opacity:1;transform:none}
+.panel h2{font-size:clamp(32px,4.6vw,52px);font-weight:600;line-height:1.1}
+.panel p{color:var(--muted);font-size:19px;margin-top:14px;max-width:440px}
+.visual svg{width:min(340px,80vw);height:auto;display:block;margin:auto}
+.progress{position:absolute;left:0;bottom:24px;height:3px;width:100%;background:var(--line);border-radius:3px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--accent)}
+@media (max-width:820px){.story{height:auto}.story-stick{position:static;height:auto;min-height:0;display:block;padding:40px 0}.story-stage{grid-template-columns:1fr}.panel-wrap{min-height:0;display:grid;gap:60px}.panel{position:static;opacity:1;transform:none}.progress,.visual{display:none}}
+section{padding:90px 0}
+.section-title{text-align:center;margin-bottom:48px}
+.section-title h2{font-size:clamp(34px,5vw,56px);font-weight:600;line-height:1.08}
+.section-title p{color:var(--muted);font-size:19px;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--surface);border-radius:22px;padding:30px;min-width:0}
+.card h3{font-size:22px;font-weight:600;margin-bottom:8px}
+.card p{color:var(--muted);font-size:16px}
+.buy{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.buy .pic{background:var(--surface);border-radius:28px;padding:40px;display:grid;place-items:center}
+.buy .pic svg{width:100%;max-width:300px;height:auto}
+.opts{display:flex;gap:10px;margin:22px 0 10px;flex-wrap:wrap}
+.swatch{width:36px;height:36px;border-radius:50%;border:2px solid transparent;outline:1px solid var(--line);outline-offset:2px;cursor:pointer;background:var(--c)}
+.swatch[aria-pressed="true"]{outline:2px solid var(--accent)}
+.note{color:var(--muted);font-size:14px;margin-top:14px}
+@media (max-width:820px){.buy{grid-template-columns:1fr}}
+.faq{max-width:720px;margin:0 auto}
+details{border-bottom:1px solid var(--line);padding:18px 4px}
+summary{cursor:pointer;font-size:19px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:12px;font-size:16px}
+footer{padding:40px 0 60px;color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="demo">Page de démonstration : aucun produit n'est vendu ici, et l'achat n'est pas disponible.</div>
+<nav class="nav" aria-label="Navigation principale">
+  <div class="wrap">
+    <a class="brand" href="#top">Nuit</a>
+    <ul>
+      <li><a href="#technologie">Technologie</a></li>
+      <li><a href="#confort">Confort</a></li>
+      <li><a href="#acheter">Acheter</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </div>
+</nav>
+<main id="top">
+  <header class="wrap hero">
+    <p class="eyebrow reveal" style="color:var(--muted);margin-bottom:6px">Modèle de page produit</p>
+    <h1 class="reveal">Le silence<br>jusqu'au matin.</h1>
+    <p class="lead reveal">Exemple de texte de présentation pour un produit de sommeil. Remplacez-le par la description de votre produit.</p>
+    <div><a class="btn ghost" href="#technologie">Découvrir ›</a></div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+        <defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#7aa2ff" stop-opacity=".3"/><stop offset="100%" stop-color="#7aa2ff" stop-opacity="0"/></radialGradient></defs>
+        <ellipse cx="200" cy="150" rx="190" ry="130" fill="url(#g)"/>
+        <path d="M120 170 Q200 120 280 170" fill="none" stroke="#2a2a30" stroke-width="18" stroke-linecap="round"/>
+        <ellipse cx="128" cy="172" rx="22" ry="30" fill="#7aa2ff" opacity=".9"/>
+        <ellipse cx="272" cy="172" rx="22" ry="30" fill="#7aa2ff" opacity=".9"/>
+      </svg>
+    </div>
+  </header>
+  <section class="story" id="technologie" aria-label="Présentation">
+    <div class="story-stick">
+      <div class="wrap story-stage">
+        <div class="panel-wrap">
+          <article class="panel on"><h2>Exemple de titre 1.</h2><p>Texte d'exemple sur une caractéristique du produit.</p></article>
+          <article class="panel"><h2>Exemple de titre 2.</h2><p>Texte d'exemple sur une autre caractéristique.</p></article>
+          <article class="panel"><h2>Exemple de titre 3.</h2><p>Texte d'exemple sur un avantage du produit.</p></article>
+          <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+        </div>
+        <div class="visual" aria-hidden="true">
+          <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="150" cy="150" r="130" fill="none" stroke="#2a2a30" stroke-width="2"/>
+            <circle cx="150" cy="150" r="90" fill="none" stroke="#2a2a30" stroke-width="2"/>
+            <circle cx="150" cy="150" r="55" fill="none" stroke="#7aa2ff" stroke-width="4" opacity=".7"/>
+            <circle cx="150" cy="150" r="20" fill="#7aa2ff"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="confort">
+    <div class="wrap">
+      <div class="section-title reveal"><h2>Section de démonstration.</h2><p>Trois exemples de blocs, à remplacer par vos contenus.</p></div>
+      <div class="grid">
+        <article class="card reveal"><h3>Bloc 1</h3><p>Texte d'exemple.</p></article>
+        <article class="card reveal"><h3>Bloc 2</h3><p>Texte d'exemple.</p></article>
+        <article class="card reveal"><h3>Bloc 3</h3><p>Texte d'exemple.</p></article>
+      </div>
+    </div>
+  </section>
+  <section id="acheter">
+    <div class="wrap buy">
+      <div class="pic reveal">
+        <svg viewBox="0 0 300 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="60" y="60" width="180" height="150" rx="34" fill="#111115" stroke="#2a2a30" stroke-width="2"/>
+          <circle cx="110" cy="135" r="28" style="fill:var(--pc,#7aa2ff)"/>
+          <circle cx="190" cy="135" r="28" style="fill:var(--pc,#7aa2ff)"/>
+        </svg>
+      </div>
+      <div>
+        <h2 style="font-size:clamp(34px,4.6vw,48px);font-weight:600;line-height:1.1">Produit de démonstration</h2>
+        <p class="note">Prix, stock et livraison : à définir avant toute mise en vente.</p>
+        <p style="margin-top:22px;font-weight:500">Couleur (aperçu)</p>
+        <div class="opts" role="group" aria-label="Couleur">
+          <button class="swatch" style="--c:#7aa2ff" data-color="#7aa2ff" aria-pressed="true" aria-label="Bleu"></button>
+          <button class="swatch" style="--c:#5a5a64" data-color="#5a5a64" aria-pressed="false" aria-label="Gris"></button>
+          <button class="swatch" style="--c:#e8e8ec" data-color="#e8e8ec" aria-pressed="false" aria-label="Blanc"></button>
+        </div>
+        <button class="btn" disabled style="width:100%">Achat non disponible (démonstration)</button>
+      </div>
+    </div>
+  </section>
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-title reveal"><h2>Questions fréquentes.</h2></div>
+      <div class="faq reveal">
+        <details open><summary>Exemple de question ?</summary><p>Exemple de réponse à remplacer.</p></details>
+        <details><summary>Autre exemple de question ?</summary><p>Exemple de réponse à remplacer.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Démonstration. Mentions légales, conditions de vente, politique de confidentialité : à rédiger et faire vérifier par un professionnel avant toute vente réelle.</p>
+  </div>
+</footer>
+<script>
+const story=document.querySelector('.story');const panels=[...document.querySelectorAll('.panel')];const bar=document.getElementById('bar');
+function onScroll(){const r=story.getBoundingClientRect();const total=story.offsetHeight-innerHeight;const p=Math.min(1,Math.max(0,-r.top/total));const i=Math.min(panels.length-1,Math.floor(p*panels.length));panels.forEach((el,k)=>el.classList.toggle('on',k===i));bar.style.width=(p*100)+'%';}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+document.querySelectorAll('.swatch').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.swatch').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');document.documentElement.style.setProperty('--pc',b.dataset.color);}));
+</script>
+</body>
+</html>
